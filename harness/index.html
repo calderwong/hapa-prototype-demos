@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harness · Hapa Prototypes</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a class="wordmark" href="../">Hapa Prototypes</a><a class="back" href="../">All walkthroughs</a></div></header>
+  <main class="shell" id="main">
+    <header class="hero">
+      <p class="kicker">Interactive prototype walkthrough</p>
+      <h1>Harness</h1>
+      <p class="lede">Review a fictional job request, decide whether to approve it, and follow the decisions recorded in its simulated worktree receipt.</p>
+      <p class="fixture-label">Fictional fixture; not the native app or a live service</p>
+    </header>
+    <noscript><p>Enable JavaScript to approve or hold a fictional job.</p></noscript>
+    <div class="grid">
+      <section class="panel stack" aria-labelledby="job-title">
+        <div>
+          <h2 id="job-title">Choose a job</h2>
+          <label for="job">Fictional request</label>
+          <select id="job">
+            <option value="signs">Check exhibit labels</option>
+            <option value="catalog">Refresh the exhibit catalog</option>
+          </select>
+        </div>
+        <dl>
+          <dt>Risk</dt><dd id="risk">Low · read-only comparison</dd>
+          <dt>Input receipt</dt><dd id="input-receipt">Complete · approved exhibit fixture, read-only scope</dd>
+        </dl>
+        <div class="actions">
+          <button type="button" id="approve">Approve job</button>
+          <button type="button" class="secondary" id="hold">Hold job</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="progress-title">
+        <h2 id="progress-title">Worktree and job progress</h2>
+        <ol class="steps" id="steps" aria-label="Simulated job stages">
+          <li aria-current="step">Review</li><li>Worktree staged</li><li>Fixture checked</li><li>Receipt</li>
+        </ol>
+        <progress id="progress" value="0" max="3" aria-label="Simulated completion"></progress>
+        <p class="status" id="status" role="status">Awaiting a job decision.</p>
+        <p class="detail" id="worktree">Worktree not staged. No simulated changes yet.</p>
+        <button class="secondary" type="button" id="advance" disabled>Advance simulation</button>
+        <div class="receipt" id="receipt" hidden aria-live="polite">
+          <h3 id="receipt-title"></h3>
+          <p class="detail" id="receipt-detail"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><p class="shell">The worktree, checks, and receipt are simulated in this page.</p></footer>
+  <script>
+    const job = document.querySelector("#job");
+    const approve = document.querySelector("#approve");
+    const hold = document.querySelector("#hold");
+    const advance = document.querySelector("#advance");
+    const steps = [...document.querySelectorAll("#steps li")];
+    const progress = document.querySelector("#progress");
+    const status = document.querySelector("#status");
+    const worktree = document.querySelector("#worktree");
+    const receipt = document.querySelector("#receipt");
+    const requests = {
+      signs: {
+        risk: "Low · read-only comparison",
+        input: "Complete · approved exhibit fixture, read-only scope",
+        allowed: true,
+        id: "EXHIBIT-READ",
+      },
+      catalog: {
+        risk: "Elevated · proposes changing a shared catalog",
+        input: "Incomplete · catalog write approval is missing",
+        allowed: false,
+        id: "EXHIBIT-WRITE",
+      },
+    };
+    let phase = 0;
+
+    function setStage(next) {
+      phase = next;
+      progress.value = phase;
+      steps.forEach((step, index) => {
+        if (index === phase) step.setAttribute("aria-current", "step");
+        else step.removeAttribute("aria-current");
+      });
+    }
+
+    function record(title, detail) {
+      document.querySelector("#receipt-title").textContent = title;
+      document.querySelector("#receipt-detail").textContent = detail;
+      receipt.hidden = false;
+    }
+
+    function reset() {
+      const request = requests[job.value];
+      setStage(0);
+      document.querySelector("#risk").textContent = request.risk;
+      document.querySelector("#input-receipt").textContent = request.input;
+      receipt.hidden = true;
+      status.textContent = "Awaiting a job decision.";
+      delete status.dataset.tone;
+      worktree.textContent = "Worktree not staged. No simulated changes yet.";
+      approve.disabled = false;
+      hold.disabled = false;
+      advance.disabled = true;
+    }
+
+    function markHeld(reason) {
+      setStage(0);
+      status.dataset.tone = "caution";
+      status.textContent = reason;
+      worktree.textContent = "Worktree not staged. No attempt started.";
+      advance.disabled = true;
+      record("Held · " + requests[job.value].id, reason);
+    }
+
+    job.addEventListener("change", reset);
+    hold.addEventListener("click", () => markHeld("Operator held the job during review."));
+    approve.addEventListener("click", () => {
+      if (!requests[job.value].allowed) {
+        markHeld("Approval blocked by the missing write receipt.");
+        return;
+      }
+      setStage(1);
+      receipt.hidden = true;
+      status.dataset.tone = "ready";
+      status.textContent = "Approved for the fictional read-only fixture.";
+      worktree.textContent = "A disposable worktree is staged in the simulation.";
+      approve.disabled = true;
+      hold.disabled = true;
+      advance.disabled = false;
+    });
+    advance.addEventListener("click", () => {
+      if (phase === 1) {
+        setStage(2);
+        status.textContent = "Three fictional exhibit labels checked.";
+        worktree.textContent = "The preview records one wording mismatch. The example catalog was left unchanged.";
+      } else if (phase === 2) {
+        setStage(3);
+        status.textContent = "Simulation complete. Receipt recorded.";
+        worktree.textContent = "The simulated worktree is cleaned up.";
+        advance.disabled = true;
+        record("Completed · " + requests[job.value].id, "Three labels checked, one mismatch recorded, zero writes.");
+      }
+    });
+  </script>
+</body>
+</html>

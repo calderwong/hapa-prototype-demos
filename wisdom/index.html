@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Wisdom Studio · The unopened letter</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body.wisdom-demo {
+      --ink: #231d35;
+      --muted: #554b65;
+      --purple: #4e366f;
+      --paper: #fffcf6;
+      --line: #d9cde2;
+      color-scheme: light;
+      margin: 0;
+      color: var(--ink);
+      background: #f4edf6;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    .wisdom-demo *, .wisdom-demo *::before, .wisdom-demo *::after { box-sizing: border-box; }
+    .wisdom-demo [hidden] { display: none !important; }
+    .wisdom-demo a { color: var(--purple); text-underline-offset: .18em; }
+    .wisdom-demo :focus-visible { outline: 3px solid #6f39a1; outline-offset: 3px; }
+    .wisdom-demo .frame { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
+    .wisdom-demo .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .65rem 1.2rem;
+      padding-block: .85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .wisdom-demo .masthead a { display: inline-flex; align-items: center; min-height: 44px; }
+    .wisdom-demo .masthead strong { font-size: .98rem; }
+    .wisdom-demo .intro { padding: clamp(1.65rem, 5vw, 4rem) 0 clamp(1.2rem, 4vw, 2.8rem); }
+    .wisdom-demo .kicker, .wisdom-demo .eyebrow {
+      margin: 0 0 .4rem;
+      color: var(--purple);
+      font-size: .8rem;
+      font-weight: 750;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .wisdom-demo h1, .wisdom-demo h2 { font-family: Georgia, serif; font-weight: 500; }
+    .wisdom-demo h1 {
+      margin: 0 0 .55rem;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      letter-spacing: -.045em;
+      line-height: 1;
+    }
+    .wisdom-demo h2 { margin: 0 0 .6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.15; }
+    .wisdom-demo h3 { margin: 0 0 .2rem; font-size: 1rem; }
+    .wisdom-demo p { margin: 0 0 .8rem; }
+    .wisdom-demo .intro p:last-child { margin-bottom: 0; }
+    .wisdom-demo .dek { max-width: 62ch; font-size: 1.1rem; }
+    .wisdom-demo .note { color: var(--muted); font-size: .91rem; }
+    .wisdom-demo .workbench { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(.8rem, 3vw, 1.6rem); align-items: start; }
+    .wisdom-demo .panel { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); padding: clamp(1rem, 3vw, 2rem); }
+    .wisdom-demo .manuscript { background: #fcf5e8; border-color: #ded2bf; }
+    .wisdom-demo .manuscript p { font: 1.28rem/1.64 Georgia, serif; }
+    .wisdom-demo .manuscript p:last-child { margin-bottom: 0; }
+    .wisdom-demo .manuscript mark { color: inherit; background: #f5dca6; border-bottom: 2px solid #9e6414; border-radius: 2px; }
+    .wisdom-demo .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin-bottom: 1rem; }
+    .wisdom-demo button {
+      min-width: 0;
+      min-height: 44px;
+      border: 1px solid #a795b9;
+      border-radius: 8px;
+      padding: .5rem .55rem;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+    .wisdom-demo button[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .wisdom-demo .rule { margin-bottom: .9rem; padding: .7rem .8rem; border-left: 3px solid #785390; background: #f3eaf6; }
+    .wisdom-demo fieldset { min-width: 0; padding: 0; border: 0; margin: .65rem 0 0; }
+    .wisdom-demo legend { padding: 0; margin-bottom: .35rem; color: var(--ink); font-weight: 750; }
+    .wisdom-demo .claim {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      min-height: 44px;
+      margin: .35rem 0;
+      padding: .5rem .65rem;
+      border-radius: 8px;
+      border: 1px solid #b9aabf;
+      background: #fff;
+      cursor: pointer;
+    }
+    .wisdom-demo .claim:has(input:checked) { border-color: var(--purple); background: #f3eaf6; }
+    .wisdom-demo .claim input { flex: none; width: 1.05rem; height: 1.05rem; margin: 0 .1rem 0 0; accent-color: var(--purple); }
+    .wisdom-demo .result:not(:empty) { margin-top: .8rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+    .wisdom-demo .verdict { color: var(--purple); font-weight: 760; }
+    .wisdom-demo blockquote { margin: .65rem 0; padding-left: .75rem; border-left: 2px solid #9e6414; font-family: Georgia, serif; }
+    .wisdom-demo details { margin-top: .75rem; padding-top: .45rem; border-top: 1px solid var(--line); }
+    .wisdom-demo summary { min-height: 44px; padding: .6rem 0; color: var(--purple); font-weight: 700; cursor: pointer; }
+    .wisdom-demo footer { padding: 1.5rem 0 2rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 46rem) {
+      .wisdom-demo .workbench { grid-template-columns: minmax(0, 1fr); }
+      .wisdom-demo .manuscript p { font-size: 1.14rem; }
+    }
+  </style>
+</head>
+<body class="wisdom-demo">
+  <div class="frame">
+    <nav class="masthead" aria-label="Prototype links">
+      <a href="../">← All prototypes</a>
+      <strong>Hapa Wisdom Studio</strong>
+    </nav>
+    <main>
+      <header class="intro">
+        <p class="kicker">Interactive prototype walkthrough</p>
+        <h1>The unopened letter</h1>
+        <p class="dek">Read a short scene. Pick a card and choose the claim the scene supports.</p>
+        <p class="note">Fictional fixture; not the native app or a live service.</p>
+      </header>
+      <div class="workbench">
+        <article class="panel manuscript" aria-labelledby="scene-title">
+          <p class="eyebrow">Fictional scene</p>
+          <h2 id="scene-title">At the landing</h2>
+          <p><span id="evidence-1">The last ferry lantern blinked twice across the inlet.</span></p>
+          <p><span id="evidence-2">Iona folded the unopened letter and slid it beneath the loose sill.</span>
+            <span id="evidence-3">When the bell rang, she walked down to the landing without it.</span></p>
+        </article>
+        <section class="panel" aria-labelledby="exercise-title">
+          <h2 id="exercise-title">Check the claim</h2>
+          <noscript><p>Enable JavaScript to choose a card and compare claims.</p></noscript>
+          <div id="exercise" hidden>
+            <div class="cards" role="group" aria-label="Fictional cards">
+              <button type="button" data-card="sequence" aria-pressed="true">Sequence</button>
+              <button type="button" data-card="motive" aria-pressed="false">Motive</button>
+              <button type="button" data-card="setting" aria-pressed="false">Setting</button>
+            </div>
+            <p class="rule" id="rule"></p>
+            <fieldset aria-describedby="rule">
+              <legend>Which claim is supported?</legend>
+              <label class="claim"><input type="radio" name="claim" value="0"><span id="claim-0"></span></label>
+              <label class="claim"><input type="radio" name="claim" value="1"><span id="claim-1"></span></label>
+            </fieldset>
+            <div id="result" class="result" aria-live="polite" aria-atomic="true"></div>
+            <details id="suggestion" hidden>
+              <summary>Show a canned revision suggestion</summary>
+              <p id="suggestion-text"></p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer><a href="https://github.com/calderwong/hapa-wisdom-studio">View Wisdom Studio source on GitHub</a></footer>
+  </div>
+  <script>
+    (() => {
+      const cards = {
+        sequence: {
+          rule: "Keep the order of actions tied to the words on the page.",
+          claims: ["She hides the letter before walking to the landing.", "She returns for the letter when the bell rings."],
+          answer: 0,
+          evidence: ["evidence-2", "evidence-3"],
+          explanation: "The bell comes after she hides the letter. She walks to the landing without it.",
+          suggestion: "To make the timing sharper, try “Only after the letter was under the sill did the bell ring.”",
+        },
+        motive: {
+          rule: "Mark a character’s motive as inference unless the scene establishes it.",
+          claims: ["She hides the letter because she fears the ferryman.", "The scene leaves her reason for hiding the letter open."],
+          answer: 1,
+          evidence: ["evidence-2"],
+          explanation: "The sentence shows what Iona does. It gives neither a motive nor a reaction to the ferryman.",
+          suggestion: "If you want to establish fear, try adding “She heard the ferryman call and pulled her hand back from the sill.” That adds a new clue.",
+        },
+        setting: {
+          rule: "Separate what someone can observe from what you infer about the place.",
+          claims: ["A lantern is visible across the inlet before Iona leaves.", "The ferry reaches the landing before Iona leaves."],
+          answer: 0,
+          evidence: ["evidence-1", "evidence-3"],
+          explanation: "The lantern is across the inlet. The scene gives no arrival at the landing.",
+          suggestion: "If the ferry should already be there, try “The ferry knocked against the landing as Iona came down.”",
+        },
+      };
+
+      const get = (id) => document.getElementById(id);
+      const buttons = Array.from(document.querySelectorAll("[data-card]"));
+      const choices = Array.from(document.querySelectorAll('input[name="claim"]'));
+      const snippets = ["evidence-1", "evidence-2", "evidence-3"];
+      const original = new Map(snippets.map((id) => [id, get(id).textContent]));
+      let active = cards.sequence;
+
+      function markEvidence(ids) {
+        for (const id of snippets) {
+          const span = get(id);
+          if (ids.includes(id)) {
+            const mark = document.createElement("mark");
+            mark.textContent = original.get(id);
+            span.replaceChildren(mark);
+          } else {
+            span.textContent = original.get(id);
+          }
+        }
+      }
+
+      function select(name) {
+        active = cards[name];
+        for (const button of buttons) {
+          button.setAttribute("aria-pressed", String(button.dataset.card === name));
+        }
+        get("rule").textContent = active.rule;
+        choices.forEach((choice, index) => {
+          choice.checked = false;
+          get("claim-" + index).textContent = active.claims[index];
+        });
+        get("result").replaceChildren();
+        get("suggestion").open = false;
+        get("suggestion").hidden = true;
+        markEvidence([]);
+      }
+
+      function assess(index) {
+        const verdict = document.createElement("p");
+        verdict.className = "verdict";
+        verdict.textContent = index === active.answer ? "Supported by the scene" : "This claim goes beyond the scene";
+        const quote = document.createElement("blockquote");
+        quote.textContent = "“" + active.evidence.map((id) => original.get(id)).join(" ") + "”";
+        const reason = document.createElement("p");
+        reason.textContent = active.explanation;
+        get("result").replaceChildren(verdict, quote, reason);
+        markEvidence(active.evidence);
+        get("suggestion-text").textContent = active.suggestion;
+        get("suggestion").hidden = false;
+      }
+
+      buttons.forEach((button) => button.addEventListener("click", () => select(button.dataset.card)));
+      choices.forEach((choice) => choice.addEventListener("change", () => assess(Number(choice.value))));
+      select("sequence");
+      get("exercise").hidden = false;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Meaning Cards · Hapa Language Prototype</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .language-demo {
+      --paper: #faf5e7;
+      --ink: #202922;
+      --muted: #49574c;
+      --line: #899085;
+      --accent: #234a3b;
+      --wash: #e6ede2;
+      box-sizing: border-box;
+      width: min(100%, 68rem);
+      margin: auto;
+      padding: clamp(1rem, 4vw, 3rem);
+      color: var(--ink);
+      background: var(--paper);
+      border-radius: 1rem;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    .language-demo *, .language-demo *::before, .language-demo *::after { box-sizing: inherit; }
+    .language-demo :where(p, h1, h2) { margin: 0; }
+    .language-demo a { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
+    .language-demo :focus-visible { outline: 3px solid #275da3; outline-offset: 4px; }
+    .language-demo .language-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    .language-demo header { margin: clamp(2rem, 6vw, 4rem) 0 1.7rem; }
+    .language-demo h1 { font: 400 clamp(2.4rem, 7vw, 5.2rem)/1.03 Georgia, serif; margin: .35rem 0 .65rem; }
+    .language-demo .language-eyebrow { color: var(--accent); font-weight: 700; }
+    .language-demo .language-muted { color: var(--muted); }
+    .language-demo .language-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .language-demo .language-card {
+      min-width: 0;
+      padding: clamp(1rem, 3vw, 1.8rem);
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+    }
+    .language-demo .language-example { background: var(--wash); }
+    .language-demo h2 { font-size: 1.15rem; margin-bottom: .75rem; }
+    .language-demo select, .language-demo button {
+      min-height: 2.75rem;
+      border: 1px solid var(--accent);
+      border-radius: .45rem;
+      padding: .5rem .8rem;
+      font: inherit;
+    }
+    .language-demo select { display: block; width: 100%; margin: .3rem 0 1.2rem; background: var(--paper); color: var(--ink); }
+    .language-demo button { background: var(--accent); color: white; font-weight: 700; cursor: pointer; }
+    .language-demo .language-term { font: 400 clamp(2.15rem, 5vw, 3.7rem)/1.1 Georgia, serif; overflow-wrap: anywhere; }
+    .language-demo .language-line { margin: .75rem 0 1.25rem; }
+    .language-demo .language-source { padding-top: .85rem; border-top: 1px solid var(--line); font-size: .9rem; }
+    .language-demo fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+    .language-demo legend { padding: 0; margin-bottom: .35rem; font-weight: 700; }
+    .language-demo .language-choice { display: flex; align-items: baseline; gap: .55rem; padding: .45rem 0; cursor: pointer; }
+    .language-demo input { accent-color: var(--accent); flex-shrink: 0; }
+    .language-demo .language-feedback { margin-top: .75rem; color: var(--accent); font-weight: 650; }
+    @media (max-width: 46rem) {
+      .language-demo .language-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="language-demo">
+    <nav class="language-nav" aria-label="Demo navigation">
+      <a href="../">← All walkthroughs</a>
+      <a href="https://github.com/calderwong/hapa-language">Hapa Language source</a>
+    </nav>
+    <header>
+      <p class="language-eyebrow">Interactive prototype walkthrough</p>
+      <h1>Meaning Cards</h1>
+      <p class="language-muted">Fictional fixture; not the native app or a live service.</p>
+    </header>
+
+    <div class="language-grid">
+      <section class="language-card language-example" aria-labelledby="example-title">
+        <h2 id="example-title">Read the card</h2>
+        <label for="lens">Choose an invented speech lens</label>
+        <select id="lens">
+          <option value="canal">Canal speech</option>
+          <option value="ridge">Ridge speech</option>
+        </select>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="language-term" id="term">veskalu</p>
+          <p class="language-line" id="usage">“I left a warm cup by the empty chair. It was my veskalu for the late guest.”</p>
+          <p class="language-source"><strong>Provenance</strong> <span id="provenance">Canal speech, invented for this walkthrough.</span><br>
+            <strong>Status</strong> Fictional example</p>
+        </div>
+      </section>
+
+      <section class="language-card" aria-labelledby="connection-title">
+        <h2 id="connection-title">Connect a meaning</h2>
+        <form id="connection">
+          <fieldset>
+            <legend>Which meaning fits how the speaker uses the term?</legend>
+            <label class="language-choice"><input type="radio" name="meaning" value="welcome" required> <span>A sign that someone is expected and welcome</span></label>
+            <label class="language-choice"><input type="radio" name="meaning" value="route"> <span>A marker that helps someone find their way back</span></label>
+            <label class="language-choice"><input type="radio" name="meaning" value="shelter"> <span>A place to wait for a storm to pass</span></label>
+          </fieldset>
+          <button type="submit">Check connection</button>
+          <p class="language-feedback" id="feedback" role="status"></p>
+        </form>
+        <noscript><p>Canal speech uses <em>veskalu</em> for a sign of welcome. The interactive comparison requires JavaScript.</p></noscript>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const cards = {
+        canal: {
+          term: 'veskalu',
+          usage: '“I left a warm cup by the empty chair. It was my veskalu for the late guest.”',
+          provenance: 'Canal speech, invented for this walkthrough.',
+          meaning: 'welcome',
+          explanation: 'The warm cup shows the late guest is expected.',
+          clue: 'Think about who the warm cup is waiting for.'
+        },
+        ridge: {
+          term: 'veskiren',
+          usage: '“We tied a bright ribbon at the fork. On the way back, the veskiren showed us which path led home.”',
+          provenance: 'Ridge speech, invented for this walkthrough.',
+          meaning: 'route',
+          explanation: 'The ribbon marks the fork so the travelers can find their way home.',
+          clue: 'Notice what the ribbon helps the travelers do on their return.'
+        }
+      };
+
+      const lens = document.getElementById('lens');
+      const term = document.getElementById('term');
+      const usage = document.getElementById('usage');
+      const provenance = document.getElementById('provenance');
+      const form = document.getElementById('connection');
+      const feedback = document.getElementById('feedback');
+
+      lens.addEventListener('change', () => {
+        const card = cards[lens.value];
+        term.textContent = card.term;
+        usage.textContent = card.usage;
+        provenance.textContent = card.provenance;
+        form.reset();
+        feedback.textContent = '';
+      });
+
+      form.addEventListener('change', () => {
+        feedback.textContent = '';
+      });
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const card = cards[lens.value];
+        const selected = new FormData(form).get('meaning');
+        feedback.textContent = selected === card.meaning
+          ? 'Connection made. ' + card.explanation
+          : 'Try another meaning. ' + card.clue;
+      });
+    })();
+  </script>
+</body>
+</html>

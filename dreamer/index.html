@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dreamer · Hapa Prototypes</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a class="wordmark" href="../">Hapa Prototypes</a><a class="back" href="../">All walkthroughs</a></div></header>
+  <main class="shell" id="main">
+    <header class="hero">
+      <p class="kicker">Interactive prototype walkthrough</p>
+      <h1>Dreamer</h1>
+      <p class="lede">Follow an invented input through preservation and indexing. Decide whether the evidence supports a candidate Wisdom Card.</p>
+      <p class="fixture-label">Fictional fixture; not the native app or a live service</p>
+    </header>
+    <noscript><p>Enable JavaScript to explore the fictional batches.</p></noscript>
+    <div class="grid">
+      <section class="panel" aria-labelledby="batch-title">
+        <h2 id="batch-title">Pick an input batch</h2>
+        <form id="batch-form">
+          <div>
+            <label for="batch">Invented batch</label>
+            <select id="batch">
+              <option value="observations">Lantern repair observations</option>
+              <option value="note">Unattributed bell note</option>
+            </select>
+          </div>
+          <p id="batch-summary" class="detail">Two attributed observations describe the same repeatable repair.</p>
+          <button type="submit">Review batch</button>
+        </form>
+      </section>
+      <div class="stack">
+        <section class="panel" aria-labelledby="review-title">
+          <h2 id="review-title">Preservation and index review</h2>
+          <p id="review-status" class="status" role="status">Batch ready for review.</p>
+          <dl id="review-details" hidden>
+            <dt>Preserved</dt><dd id="preserved"></dd>
+            <dt>Indexed</dt><dd id="indexed"></dd>
+            <dt>Evidence</dt><dd id="evidence"></dd>
+          </dl>
+        </section>
+        <section class="panel" aria-labelledby="card-title">
+          <h2 id="card-title">Wisdom Card decision</h2>
+          <button type="button" id="inspect" disabled>Inspect proposed outcome</button>
+          <div class="receipt" id="card" aria-live="polite">
+            <h3 id="outcome">Awaiting batch review</h3>
+            <p class="detail" id="rationale">Preservation can succeed even when evidence for a card is missing.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><p class="shell">The walkthrough uses prepared outcomes. It preserves and indexes no actual inputs.</p></footer>
+  <script>
+    const batch = document.querySelector("#batch");
+    const form = document.querySelector("#batch-form");
+    const summary = document.querySelector("#batch-summary");
+    const reviewStatus = document.querySelector("#review-status");
+    const details = document.querySelector("#review-details");
+    const inspect = document.querySelector("#inspect");
+    const outcome = document.querySelector("#outcome");
+    const rationale = document.querySelector("#rationale");
+    const batches = {
+      observations: {
+        summary: "Two attributed observations describe the same repeatable repair.",
+        preserved: "Both fictional observations retained with their original wording.",
+        indexed: "Logged by batch, observer label, and observation number.",
+        evidence: "Two independent records describe the same check and result.",
+        outcome: "Candidate card · Test the latch before replacing the lantern",
+        rationale: "Both observers found that reseating a loose latch restored steady light. Record the latch check as an early diagnostic step and retain the two observations as evidence.",
+        ready: true,
+      },
+      note: {
+        summary: "A loose note mentions a bell repair without an observer or test result.",
+        preserved: "The fictional note retained with its original wording.",
+        indexed: "Logged by batch with attribution marked unknown.",
+        evidence: "There is no attributed observation or confirmation that the repair worked.",
+        outcome: "Evidence gap · Hold the candidate card",
+        rationale: "Keep the note available for a future review. A named observation and a recorded result would support a card decision.",
+        ready: false,
+      },
+    };
+    let reviewed = null;
+
+    function resetReview() {
+      reviewed = null;
+      summary.textContent = batches[batch.value].summary;
+      details.hidden = true;
+      inspect.disabled = true;
+      reviewStatus.textContent = "Batch ready for review.";
+      delete reviewStatus.dataset.tone;
+      outcome.textContent = "Awaiting batch review";
+      rationale.textContent = "Preservation can succeed even when evidence for a card is missing.";
+    }
+
+    batch.addEventListener("change", resetReview);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      reviewed = batches[batch.value];
+      for (const field of ["preserved", "indexed", "evidence"]) {
+        document.getElementById(field).textContent = reviewed[field];
+      }
+      details.hidden = false;
+      inspect.disabled = false;
+      reviewStatus.textContent = reviewed.ready
+        ? "Preserved and indexed in the simulation. Evidence supports a candidate."
+        : "Preserved and indexed in the simulation. A card needs more evidence.";
+      reviewStatus.dataset.tone = reviewed.ready ? "ready" : "caution";
+      outcome.textContent = "Ready to inspect";
+      rationale.textContent = "Open the prepared outcome for this fictional batch.";
+    });
+    inspect.addEventListener("click", () => {
+      if (!reviewed) return;
+      outcome.textContent = reviewed.outcome;
+      rationale.textContent = reviewed.rationale;
+    });
+  </script>
+</body>
+</html>

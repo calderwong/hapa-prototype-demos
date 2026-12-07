@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writers’ Room · Hapa Prototypes</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a class="wordmark" href="../">Hapa Prototypes</a><a class="back" href="../">All walkthroughs</a></div></header>
+  <main class="shell" id="main">
+    <header class="hero">
+      <p class="kicker">Interactive prototype walkthrough</p>
+      <h1>Writers’ Room</h1>
+      <p class="lede">Choose a fictional scene and an editorial directive. Compare a prepared mock response with the preserved original.</p>
+      <p class="fixture-label">Fictional fixture; not the native app or a live service</p>
+    </header>
+    <noscript><p>Enable JavaScript to compare the fictional originals and prepared revisions.</p></noscript>
+    <div class="grid">
+      <section class="panel" aria-labelledby="edit-title">
+        <h2 id="edit-title">Set an edit directive</h2>
+        <form id="edit-form">
+          <div>
+            <label for="passage">Fictional passage</label>
+            <select id="passage">
+              <option value="bridge">The footbridge</option>
+              <option value="kitchen">The empty kitchen</option>
+            </select>
+          </div>
+          <div>
+            <label for="directive">Edit directive</label>
+            <select id="directive">
+              <option value="tighten">Tighten the pacing</option>
+              <option value="sensory">Add sensory detail</option>
+            </select>
+          </div>
+          <button type="submit">Show mock revision</button>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Passage comparison</h2>
+        <p class="status" id="revision-status" role="status">Original ready. Choose a directive to see a mock response.</p>
+        <div class="comparison">
+          <section class="passage" aria-labelledby="original-title">
+            <h3 id="original-title">Original</h3>
+            <p id="original">Mara waited at the footbridge for a little while. The keeper whistled from the other bank, and she started to cross.</p>
+          </section>
+          <section class="passage revision" aria-labelledby="revision-title">
+            <h3 id="revision-title">Mock revision</h3>
+            <p id="revision">No revision selected.</p>
+          </section>
+        </div>
+        <p class="detail receipt" id="edit-note" hidden></p>
+      </section>
+    </div>
+  </main>
+  <footer><p class="shell">All passages and revisions were written for this walkthrough.</p></footer>
+  <script>
+    const form = document.querySelector("#edit-form");
+    const passage = document.querySelector("#passage");
+    const directive = document.querySelector("#directive");
+    const original = document.querySelector("#original");
+    const revision = document.querySelector("#revision");
+    const status = document.querySelector("#revision-status");
+    const note = document.querySelector("#edit-note");
+    const passages = {
+      bridge: {
+        original: "Mara waited at the footbridge for a little while. The keeper whistled from the other bank, and she started to cross.",
+        tighten: ["The keeper whistled. Mara stepped onto the footbridge.", "Opens with the signal and moves straight to Mara’s action."],
+        sensory: ["Mara waited at the footbridge, the wet planks dark under her boots. A sharp whistle cut across the water. She put one foot on the bridge.", "Adds the feel of the setting and makes the signal audible while preserving the sequence."],
+      },
+      kitchen: {
+        original: "The kitchen was empty when Ivo came in. He noticed there was a note on the table beside a cup. He sat down to read it.",
+        tighten: ["Ivo entered the empty kitchen. He sat and read the note beside the cup.", "Combines noticing the note with reading it and keeps the cup in place."],
+        sensory: ["The kitchen smelled of warm bread, though nobody was there. A blue cup clicked against its saucer as Ivo pulled the table closer. He unfolded the note beside it.", "Uses smell, color, and sound to make the empty room specific."],
+      },
+    };
+
+    function showOriginal() {
+      original.textContent = passages[passage.value].original;
+      revision.textContent = "No revision selected.";
+      status.textContent = "Original ready. Choose a directive to see a mock response.";
+      note.hidden = true;
+    }
+
+    passage.addEventListener("change", showOriginal);
+    directive.addEventListener("change", showOriginal);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const source = passages[passage.value];
+      const [draft, explanation] = source[directive.value];
+      original.textContent = source.original;
+      revision.textContent = draft;
+      note.textContent = explanation;
+      note.hidden = false;
+      status.textContent = "Prepared mock revision shown. Original preserved.";
+    });
+  </script>
+</body>
+</html>
